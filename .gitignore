@@ -1,0 +1,62 @@
+# SQL Server database, log and backup files
+*.mdf
+*.ndf
+*.ldf
+*.bak
+*.trn
+*.dif
+*.bacpac
+
+# IDE caches and user-specific settings (SSMS, Visual Studio, VS Code, JetBrains)
+.vs/
+.vscode/
+.idea/
+*.suo
+*.sqlsuo
+*.user
+*.userosscache
+*.dbmdl
+*.jfm
+
+# Environment files, credentials, private keys and local secrets
+.env
+.env.*
+!.env.example
+secrets.json
+secrets.y*ml
+credentials.json
+*.secret
+*.secrets
+*.publishsettings
+*.pem
+*.key
+*.pfx
+*.p12
+*.ppk
+id_rsa*
+id_ed25519*
+
+# OS-generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Temporary files and logs
+*.tmp
+*.temp
+*.swp
+*~
+*.log
+
+# Microsoft Office temporary files
+~$*
+~*.tmp
+*.asd
+*.wbk
+
+# Local AI assistant files
+.claude/
+CLAUDE.md
+CLAUDE.local.md

@@ -1,0 +1,24 @@
+# Detect text files and store them with LF line endings in the repository
+* text=auto
+
+# SQL scripts: CRLF in the working tree for Windows tools. Save them as UTF-8.
+*.sql   text eol=crlf
+
+# Documentation
+*.md    text
+
+# Word documents and PDFs
+*.docx  binary
+*.doc   binary
+*.pdf   binary
+
+# Images
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.bmp   binary
+
+# Diagrams (XML text) and WebP images
+*.drawio text eol=lf
+*.webp   binary
