@@ -1,4 +1,4 @@
-USE EWTA; -- Insert Database Name
+USE db_NameSurname; -- Insert Database Name
 GO
 
 SET NOCOUNT ON;
