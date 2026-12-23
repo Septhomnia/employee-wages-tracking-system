@@ -9,7 +9,6 @@ GO
 
 IF DB_NAME() <> N'db_NameSurname'
     THROW 50002, N'Wrong database context. Expected db_NameSurname.', 1;
-GO
 
 SELECT * FROM [dbo].[tbl_Lookups];
 SELECT * FROM [dbo].[tbl_Departments];

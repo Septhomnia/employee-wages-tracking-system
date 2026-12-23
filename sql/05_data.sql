@@ -10,7 +10,6 @@ GO
 
 IF DB_NAME() <> N'db_NameSurname'
     THROW 50002, N'Wrong database context. Expected db_NameSurname.', 1;
-GO
 
 SET XACT_ABORT ON;   -- any error rolls everything back
 
