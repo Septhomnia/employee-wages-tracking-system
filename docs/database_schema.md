@@ -52,7 +52,7 @@ No additional tables, views, stored procedures, triggers or application code are
 
 | LK_ID | Gender | Title | City | Province | Country | Month | Role |
 |---|---|---|---|---|---|---|---|
-| 1 | Male | Database Administrator | Kavacık | İstanbul | Türkiye | January | Administrator |
+| 1 | Erkek | VTY | Kavacık | İstanbul | Türkiye | Ocak | Admin |
 
 ### 2.2 tbl_Users (4 columns)
 
@@ -63,7 +63,7 @@ No additional tables, views, stored procedures, triggers or application code are
 | 3 | User_Psw | varbinary(80) | NN | 16-byte salt followed by 64-byte SHA2_512 hash | Demonstration password value |
 | 4 | Role_ID | int | NN | FK to `tbl_Lookups.LK_ID` | User role |
 
-`User_Psw` holds values derived from fictional passwords only. This is not a production authentication system.
+`User_Psw` holds salted hashes of the classroom demonstration passwords shown in the source (see 8.2). This is not a production authentication system.
 
 ### 2.3 tbl_Departments (4 columns)
 
@@ -240,11 +240,117 @@ The lecture notes also use other column names, such as `Title_Name`, `Month_Name
 
 ### 8.2 Sample data
 
-- Departments, job titles, genders, roles and months use **English** values **[D]**.
+The primary source is the EWTA dataset on **page 8** of the lecture notes, as the instructor requested. Page 121 repeats the same image.
+
+- **Original source values** are in 8.2.1. They keep the original IDs, Turkish values, dates, amounts and spelling.
+- **Values added by the team** are listed only in 8.2.2. They are not part of the source.
+- Only rows and columns visible on page 8 are transcribed. Other values are not inferred from the image.
 - Text columns that hold names and places use `nvarchar`, so Turkish characters such as ç, ğ, ı, İ, ö, ş and ü are preserved. The script must write Unicode literals with the `N` prefix and be saved in an encoding that SQL Server tools read correctly (UTF-8 with signature).
 - When SQL modules are combined into the final file, Unicode encoding must be preserved. If a byte order mark (BOM) is used, it may appear **only at the very beginning** of the final file, not before each module.
-- All employee information is **fictional**. Email addresses use `example.com`, and telephone numbers are obviously artificial.
-- Passwords are **for demonstration only**. No real credentials appear in the repository.
+- The source shows plain-text passwords. They are **not recorded in this repository**. Salted hashes are calculated outside it, and only the resulting `0x...` values are committed. Short passwords remain easy to guess from a hash.
+- The names and telephone numbers come from the instructor's classroom sample. Use them only as demonstration data, do not contact the numbers and keep the repository private.
+
+#### 8.2.1 Original source records (30)
+
+Dates are written as `YYYY-MM-DD` (the source shows day.month.year). Amounts are in Turkish lira. `tbl_EmployeeWages` is recorded as `tbl_Wages`, and `Wage_Paid_Date` as `Wage_Date`.
+
+**tbl_Lookups (8 rows)**
+
+| LK_ID | Gender | Title | City | Province | Country | Month | Role |
+|---|---|---|---|---|---|---|---|
+| 1 | Erkek | VTY | Kavacık | İstanbul | Türkiye | Ocak | Admin |
+| 2 | Kadın | Müdür | Sincan | Ankara | ABD | Şubat | Veri |
+| 3 | NULL | Muhasebeci | Kdz. Ereğli | Bursa | UK | Mart | Yönetici |
+| 4 | NULL | Satış | Alaplı | Zonguldak | Kanada | Nisan | Raporcu |
+| 5 | NULL | CIO | Şişli | Sakarya | Meksika | Mayıs | Mühendis |
+| 6 | NULL | CEO | Ataşehir | İzmir | Almanya | Haziran | NULL |
+| 7 | NULL | NULL | Beykoz | Kocaeli | Brezilya | Temmuz | NULL |
+| 8 | NULL | NULL | Nülifer | Bartın | İsveç | Ağustos | NULL |
+
+**tbl_Users (3 rows; `User_Psw` omitted)**
+
+| User_ID | User_Name | Role_ID |
+|---|---|---|
+| 1 | Mustafa | 1 |
+| 2 | Admin | 2 |
+| 3 | Rapor | 3 |
+
+**tbl_Departments (5 rows)**
+
+| Dept_ID | Dept_Name | Dept_Phone | Manager_ID |
+|---|---|---|---|
+| 1 | Bilgi İşlem | 3721112222 | 1 |
+| 2 | Pazarlama | 3722223333 | 2 |
+| 3 | Satış | 3723334444 | 2 |
+| 4 | Muhasebe | 3724445555 | 3 |
+| 5 | Finans | 3725556666 | 3 |
+
+**tbl_Employees (4 rows)**
+
+| Empl_ID | Empl_FName | Empl_LName | Empl_BDate | Empl_Start_Date | Empl_Left_Date | Empl_Address |
+|---|---|---|---|---|---|---|
+| 1 | Mustafa | Coruh | 1962-01-01 | 2022-10-16 | NULL | Upper St. No 1 |
+| 2 | Bugra | Diniz | 1998-01-01 | 2022-10-16 | NULL | Down St. No 1 |
+| 3 | Burak | Oguz | 1993-01-01 | 2022-10-16 | NULL | South St. No 1 |
+| 4 | Ayse | Meliha | 1968-01-01 | 2022-10-16 | NULL | North St. No 1 |
+
+| Empl_ID | Empl_City | Empl_Province | Empl_Phone | Empl_Cell | Dept_ID | Gender_ID | Title_ID |
+|---|---|---|---|---|---|---|---|
+| 1 | Kdz. Ereğli | Zonguldak | 123 333 5555 | 5371111222 | 1 | 1 | 1 |
+| 2 | Kavacık | İstanbul | 123 444 6666 | 5353333444 | 3 | 1 | 2 |
+| 3 | Sincan | Ankara | 123 666 8888 | 5371234567 | 2 | 1 | 3 |
+| 4 | Nülifer | Bursa | 123 999 0000 | 5361234545 | 4 | 2 | 4 |
+
+**tbl_Wages (10 rows)**
+
+`Wage_Total` and `Wage_Year` are computed. They are expected results, not values to insert.
+
+| Wage_ID | Empl_ID | Wage_Date | Wage_Amount | Wage_Commission | Month_ID | Wage_Total | Wage_Year |
+|---|---|---|---|---|---|---|---|
+| 1 | 1 | 2021-10-07 | 3540.00 | 0.00 | 7 | 3540.00 | 2021 |
+| 2 | 1 | 2021-10-08 | 3540.00 | 0.00 | 8 | 3540.00 | 2021 |
+| 3 | 1 | 2021-10-09 | 3540.00 | 0.00 | 9 | 3540.00 | 2021 |
+| 4 | 1 | 2021-10-10 | 3540.00 | 0.00 | 10 | 3540.00 | 2021 |
+| 5 | 1 | 2021-10-11 | 3540.00 | 0.00 | 11 | 3540.00 | 2021 |
+| 6 | 1 | 2021-10-12 | 3540.00 | 0.00 | 12 | 3540.00 | 2021 |
+| 7 | 2 | 2021-10-11 | 2500.00 | 1200.00 | 11 | 3700.00 | 2021 |
+| 8 | 2 | 2021-10-12 | 2500.00 | 1000.00 | 12 | 3500.00 | 2021 |
+| 9 | 3 | 2021-10-12 | 3000.00 | 1000.00 | 12 | 4000.00 | 2021 |
+| 10 | 4 | 2021-10-12 | 3500.00 | 0.00 | 12 | 3500.00 | 2021 |
+
+#### 8.2.2 Values added by the team
+
+**Lookup rows 9 to 12.** These months are needed by 8 of the 10 wage records. All other category columns in these rows are `NULL`.
+
+| LK_ID | Month |
+|---|---|
+| 9 | Eylül |
+| 10 | Ekim |
+| 11 | Kasım |
+| 12 | Aralık |
+
+**Employee values not visible in the source**
+
+| Empl_ID | Empl_Email (fictional) | Entered_ID |
+|---|---|---|
+| 1 | mustafa.coruh@example.com | 2 |
+| 2 | bugra.diniz@example.com | 2 |
+| 3 | burak.oguz@example.com | 2 |
+| 4 | ayse.meliha@example.com | 2 |
+
+- `Entered_Date` and `Is_Empl_Active` use their defaults.
+- `Empl_Photo`, `Empl_CV`, `Empl_CV_File` and `Empl_CV_Web` are `NULL`.
+- `Empl_Name` is computed.
+
+#### 8.2.3 Source inconsistencies, preserved as shown
+
+| Inconsistency | Detail |
+|---|---|
+| Wages predate employment | All 10 payments are dated October 2021; all four employees start on 2022-10-16 |
+| Months paid early | November and December wages are dated October 2021 |
+| Roles and user names | User `Admin` has role `Veri`; user `Rapor` has role `Yönetici`, not `Raporcu` |
+| Titles and departments | Some titles do not match the department, for example title `Satış` in department `Muhasebe` |
+| Spelling | `Nülifer` is kept as shown |
 
 ### 8.3 Limitations
 
@@ -308,4 +414,4 @@ Run these on the delivered database, after all test transactions have been rolle
 | ID | Scenario | Expected result |
 |---|---|---|
 | V26 | Inspect the foreign keys in `sys.foreign_keys` and their columns | All eight keys in section 3 exist; each is enabled (`is_disabled = 0`) and trusted (`is_not_trusted = 0`) |
-| V27 | List the lookup rows that have a `Month` value, ordered by `LK_ID` | Exactly 12 rows: IDs 1 to 12 are January to December in order |
+| V27 | List the lookup rows that have a `Month` value, ordered by `LK_ID` | Exactly 12 rows: IDs 1 to 12 are Ocak, Şubat, Mart, Nisan, Mayıs, Haziran, Temmuz, Ağustos, Eylül, Ekim, Kasım, Aralık in order |
