@@ -55,9 +55,3 @@ $RECYCLE.BIN/
 ~*.tmp
 *.asd
 *.wbk
-
-# Local AI assistant files
-.claude/
-CLAUDE.md
-CLAUDE.local.md
-/Claude outputs

@@ -1,6 +1,6 @@
 # Employee Wages Tracking Application (EWTA): Database Schema
 
-Status: approved design. No SQL implementation has been written yet.
+Status: approved design, implemented in the `sql/` modules `01` to `07`.
 
 **Source tags used in this document**
 
