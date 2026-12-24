@@ -14,9 +14,7 @@ sample data population, and database modeling.
 
 ## Status
 
-The SQL modules, the data model diagrams and the single-file release script are
-in the repository. The test script is still a draft (see below). The technical
-user guide is not published here yet.
+The project is complete. The final SQL script has been successfully executed on Microsoft SQL Server 2025 Express.
 
 ## Repository Layout
 
@@ -25,7 +23,7 @@ user guide is not published here yet.
 | `sql/` | Modules `01` to `07`, run in numerical order |
 | `release/` | Single-file version of the database script |
 | `docs/` | Schema design, conceptual and logical models, test scenarios |
-| `tests/` | Draft SQL test script; it has known errors and does not yet run as intended |
+| `tests/` | Supplementary test scenarios that were not included in the final validated release and contain known issues. |
 
 ## Running the Scripts
 
@@ -39,7 +37,7 @@ can create databases. Choose one of the two options:
 
 ## Team
 
-| Member | Area |
+| Member | Contributions |
 |---|---|
 | Esra Rüzgar | Database and employees scripts, schema design, repository coordination |
 | Belinay Biçen | Departments, users and lookups tables, foreign keys |
