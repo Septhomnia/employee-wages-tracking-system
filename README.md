@@ -25,15 +25,9 @@ The project is complete. The final SQL script has been successfully executed on 
 | `docs/` | Schema design, conceptual and logical models, test scenarios |
 | `tests/` | Supplementary test scenarios that were not included in the final validated release and contain known issues. |
 
-## Running the Scripts
+## Running the Project
 
-Use SQL Server Management Studio with SQL Server 2025 Express and an account that
-can create databases. Choose one of the two options:
-
-- **Single file:** run `release/DBS1005-DBSystems-Project-EsraRuzgar-SQLScript.sql`.
-  It creates `db_EsraRuzgar` and stops if that database already exists.
-- **Modules:** run `sql/01` to `sql/07` in order. They use the database name
-  `db_NameSurname`. If module `01` reports an error, do not run the others.
+Open the SQL script in the `release/` directory using SQL Server Management Studio and execute it on Microsoft SQL Server 2025 Express.
 
 ## Team
 
