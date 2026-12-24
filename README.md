@@ -2,9 +2,9 @@
 
 ## Academic Purpose
 
-Final project for the Database Systems course (1400311005) in the Software
-Engineering Program. The assignment covers database design, a T-SQL script that
-creates and populates the database, and a technical user guide.
+Final group project for the Database Systems course in the Software Engineering
+Program. The project covers relational database design, T-SQL implementation,
+sample data population, and database modeling.
 
 ## Technology Stack
 
